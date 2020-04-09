@@ -1,6 +1,8 @@
 Here are a couple snippets of LogicScript code to give you a feeling of the language:
 
 ```
+# This script doesn't necessarily do anything useful
+
 once
     out = 0
 end
