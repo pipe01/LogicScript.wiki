@@ -48,6 +48,13 @@ in
 in[123]
 ```
 
+## List expression
+Accepts multiple bits in list form and combines them into a single number
+
+```
+(expr1, expr2, expr3, ...)
+```
+
 ## Operators
 All operators operate on numbers.
 
