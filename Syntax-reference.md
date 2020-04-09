@@ -1,4 +1,4 @@
-A LS script is executed sequentially from top to bottom. The script is composed only of top-level `case`.
+A LS script is executed sequentially from top to bottom. The script is composed only of top-level [cases](#case-blocks).
 
 * [Concepts](#concepts)
   * [Slots](#slots)
