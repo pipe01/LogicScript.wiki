@@ -76,5 +76,9 @@ All operators operate on numbers.
 * Aggregation operators:
   * Will combine a number's bits into a single bit
   * AND `and`
+    * `and(1010) == 0`
   * OR `or`
+    * `or(1010) == 1`
 * Truncate `trunc`
+  * Will remove a number's zero-bits on the left side
+  * `trunc(00011) == 11`
