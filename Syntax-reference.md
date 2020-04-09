@@ -1,5 +1,9 @@
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level `case`.
 
+# Concepts
+## Slots
+Slots represent a machine's input and output, and can be raw or indexed. The number inside an indexer will always be treated as a decimal number.
+
 # Case blocks
 
 ## Conditional cases
@@ -40,8 +44,7 @@ LogicScripts distinguishes between binary and decimal numbers through the use of
 ```
 
 ## Slot accessors
-Slots represent a machine's input and output. Only input (`in`) and memory (`mem`) slots can be used as expressions.
-Slots can be accessed raw or be indexed. The number inside an indexer will always be treated as a decimal number.
+Only input (`in`) and memory (`mem`) [slots](#slots) can be used as expressions.
 
 ```
 in
@@ -49,7 +52,7 @@ in[123]
 ```
 
 ## List expression
-Accepts multiple bits in list form and combines them into a single number
+Accepts multiple expressions in list form and combines them into a single number
 
 ```
 (expr1, expr2, expr3, ...)
@@ -89,3 +92,14 @@ All operators operate on numbers.
 * Truncate `trunc`
   * Will remove a number's zero-bits on the left side
   * `trunc(00011) == 11`
+
+# Statements
+Contained inside [cases](#case-blocks) or other statements.
+
+## Asignment
+Assign a [value](#expressions) to a [slot](#slots). Only output (`out`) and memory (`mem`) slots can be assigned to.
+
+```
+out = 1010
+mem[1] = 1
+```
