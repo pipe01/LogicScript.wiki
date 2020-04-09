@@ -7,6 +7,13 @@ Slots represent a machine's input and output, and can be raw or indexed. The num
 ## Truthy values
 A value will be considered "true" if it is greater than `0`. If you instead want to check for a value equal to `1`, use the equality operator (`x == 1`)
 
+---
+
+# Comments
+Comments can be started with a `#` anywhere on a line.
+
+---
+
 # Case blocks
 
 ## Conditional cases
@@ -35,6 +42,8 @@ end
 
 * `any` cases will always be executed, regardless of the machine's state
 * `once` cases will only be executed once (up to machine implementation, usually on first update)
+
+---
 
 # Expressions
 ## Number literals
@@ -95,6 +104,8 @@ All operators operate on numbers.
 * Truncate `trunc`
   * Will remove a number's zero-bits on the left side
   * `trunc(00011) == 11`
+
+---
 
 # Statements
 Contained inside [cases](#case-blocks) or other statements.
