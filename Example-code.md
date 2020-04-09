@@ -19,6 +19,12 @@ any
     out[0] = and(in) | 100
 
     out = (in[3], in[2], in[1], in[0])
+
+    if and(in)
+        out[0] = 1010 | 0101
+    else
+        out[1] = in & 1010
+    end
 end
 ```
 
