@@ -1,5 +1,25 @@
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level `case`.
 
+Table of contents:
+* [Concepts](#concepts)
+  * [Slots](#slots)
+  * [Truthy values](#truthy-values)
+* [Comments](#comments)
+* [Case blocks](#case-blocks)
+  * [Conditional cases](#conditional-cases)
+  * [Unconditional cases](#unconditional-cases)
+* [Expressions](#expressions)
+  * [Number literals](#number-literals)
+  * [Slot accessors](#slot-accessors)
+  * [List expression](#list-expression)
+  * [Operators](#operators)
+    * [Binary operators](#binary-operators-binary-as-in-two-operands)
+    * [Unary operators](#unary-operators)
+    * [Explicit operators](#explicit-operators)
+* [Statements](#statements)
+  * [Assignment](#assignment)
+  * [If statements](#if-statements)
+
 # Concepts
 ## Slots
 Slots represent a machine's input and output, and can be raw or indexed. The number inside an indexer will always be treated as a decimal number.
@@ -110,7 +130,7 @@ All operators operate on numbers.
 # Statements
 Contained inside [cases](#case-blocks) or other statements.
 
-## Asignment
+## Assignment
 Assign a [value](#expressions) to a [slot](#slots). Only output (`out`) and memory (`mem`) slots can be assigned to.
 
 ```
