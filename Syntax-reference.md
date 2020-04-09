@@ -1,6 +1,5 @@
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level `case`.
 
-Table of contents:
 * [Concepts](#concepts)
   * [Slots](#slots)
   * [Truthy values](#truthy-values)
