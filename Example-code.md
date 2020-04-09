@@ -35,3 +35,10 @@ when in[0] == 1
     out = mem
 end
 ```
+
+D-Latch:
+```
+when in[0]
+    out = in[1]
+end
+```
