@@ -4,10 +4,13 @@ A LS script is executed sequentially from top to bottom. The script is composed 
 ## Slots
 Slots represent a machine's input and output, and can be raw or indexed. The number inside an indexer will always be treated as a decimal number.
 
+## Truthy values
+A value will be considered "true" if it is greater than `0`. If you instead want to check for a value equal to `1`, use the equality operator (`x == 1`)
+
 # Case blocks
 
 ## Conditional cases
-Only executed if the condition evaluates to 1.
+Only executed if the condition evaluates to a [truthy value](#truthy-values).
 
 ```
 when <expression>
@@ -102,4 +105,21 @@ Assign a [value](#expressions) to a [slot](#slots). Only output (`out`) and memo
 ```
 out = 1010
 mem[1] = 1
+```
+
+## If statements
+Will execute a block of statements if a condition is evaluated to a [truthy value](#truthy-values).
+
+```
+if <expression>
+    ...
+end
+```
+
+```
+if <expression>
+    ...
+else
+    ...
+end
 ```
