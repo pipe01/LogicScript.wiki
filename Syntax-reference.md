@@ -120,6 +120,8 @@ All operators operate on numbers.
     * `and(1010) == 0`
   * OR `or`
     * `or(1010) == 1`
+  * Sum of bits `sum`
+    * `sum(110011) == 4`
 * Truncate `trunc`
   * Will remove a number's zero-bits on the left side
   * `trunc(00011) == 11`
