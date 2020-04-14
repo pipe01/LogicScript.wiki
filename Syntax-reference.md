@@ -1,5 +1,3 @@
-<!--TODO Talk about the "update" statement -->
-
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level [cases](#case-blocks).
 
 * [Concepts](#concepts)
@@ -20,6 +18,7 @@ A LS script is executed sequentially from top to bottom. The script is composed 
 * [Statements](#statements)
   * [Assignment](#assignment)
   * [If statements](#if-statements)
+  * [`update` statement](#update-statement)
 
 # Concepts
 ## Slots
@@ -156,4 +155,13 @@ if <expression>
 else
     ...
 end
+```
+
+## `update` statement
+This statement's functionality will vary between machine implementations, and it will only be available if the machine supports it (by implementing the `IUpdatableMachine` interface).
+
+> In [Logic World](https://logicworld.net/) this statement will cause the component it's running on to be updated on the next tick.
+
+```
+update
 ```
