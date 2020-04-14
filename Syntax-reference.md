@@ -1,3 +1,5 @@
+<!--TODO Talk about the "update" statement -->
+
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level [cases](#case-blocks).
 
 * [Concepts](#concepts)
