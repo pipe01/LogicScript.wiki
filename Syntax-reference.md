@@ -10,6 +10,7 @@ A LS script is executed sequentially from top to bottom. The script is composed 
 * [Expressions](#expressions)
   * [Number literals](#number-literals)
   * [Slot accessors](#slot-accessors)
+  * [Indexers](#indexers)
   * [List expression](#list-expression)
   * [Operators](#operators)
     * [Binary operators](#binary-operators-binary-as-in-two-operands)
@@ -80,7 +81,15 @@ Only input (`in`) and memory (`mem`) [slots](#slots) can be used as expressions.
 
 ```
 in
-in[123]
+```
+
+## Indexers
+Take a slice of bits from an expression. The start index is inclusive, while the end index is exclusive. The end index can be omitted, in which case the range will end at the end of the number.
+
+```
+in[0]
+mem[0,]
+123'[0,3]
 ```
 
 ## List expression
