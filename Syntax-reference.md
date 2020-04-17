@@ -12,10 +12,10 @@ A LS script is executed sequentially from top to bottom. The script is composed 
   * [Slot accessors](#slot-accessors)
   * [Indexers](#indexers)
   * [List expression](#list-expression)
+  * [Function calls](#function-calls)
   * [Operators](#operators)
     * [Binary operators](#binary-operators-binary-as-in-two-operands)
     * [Unary operators](#unary-operators)
-    * [Explicit operators](#explicit-operators)
 * [Statements](#statements)
   * [Assignment](#assignment)
   * [If statements](#if-statements)
@@ -99,6 +99,21 @@ Accepts multiple expressions in list form and combines them into a single number
 (expr1, expr2, expr3, ...)
 ```
 
+## Function calls
+Right now there is no way to define custom functions. Built-in functions:
+* Aggregation:
+  * Will combine a number's bits into a single bit
+  * AND `and`
+    * `and(1010) == 0`
+  * OR `or`
+    * `or(1010) == 1`
+  * Sum of bits `sum`
+    * `sum(110011) == 4`
+* Truncate `trunc`
+  * Will remove a number's bits on the left side
+  * `trunc(00011) == 11`
+  * `trunc(101100, 3') == 101`
+
 ## Operators
 All operators operate on numbers.
 
@@ -121,20 +136,6 @@ All operators operate on numbers.
 ### Unary operators
 * Negation `!`
   * Will negate all bits of a number
-
-### Explicit operators
-
-* Aggregation operators:
-  * Will combine a number's bits into a single bit
-  * AND `and`
-    * `and(1010) == 0`
-  * OR `or`
-    * `or(1010) == 1`
-  * Sum of bits `sum`
-    * `sum(110011) == 4`
-* Truncate `trunc`
-  * Will remove a number's zero-bits on the left side
-  * `trunc(00011) == 11`
 
 ---
 
