@@ -1,3 +1,4 @@
+
 A LS script is executed sequentially from top to bottom. The script is composed only of top-level [cases](#case-blocks).
 
 * [Concepts](#concepts)
@@ -19,6 +20,7 @@ A LS script is executed sequentially from top to bottom. The script is composed 
 * [Statements](#statements)
   * [Assignment](#assignment)
   * [If statements](#if-statements)
+  * [For loops](#for-loops)
   * [`update` statement](#update-statement)
 
 # Concepts
@@ -29,6 +31,13 @@ Slots represent a machine's input and output, and can be raw or indexed. The num
 A value will be considered "true" if it is greater than `0`. If you instead want to check for a value equal to `1`, use the equality operator (`x == 1`)
 
 ---
+
+# Directives
+Directives can be declared at any point of the file, but outside case blocks. They have the format `@name value`, and the following directives are available (default value is **bold**):
+
+* `strict` (**on**/off): if `on`, an exception will be raised when you try to access an undeclared variable.
+* `suffix` (on/**off**): if `on`, decimal numbers won't require the `'` suffix.
+* `precompute` (**on**/off): if `on`, expressions with a constant value will be evaluated when parsing the script, e.g. `3 * 2 | 1` will be evaluated to `7` .
 
 # Comments
 Comments can be started with a `#` anywhere on a line.
@@ -68,13 +77,16 @@ end
 
 # Expressions
 ## Number literals
-LogicScripts distinguishes between binary and decimal numbers through the use of a suffix apostrophe (`'`). All decimal numbers must be suffixed, even if they contain digits other than `0` and `1`, to prevent mistakes and confusion.
+LogicScripts distinguishes between binary and decimal numbers through the use of a suffix apostrophe (`'`). All decimal numbers must be suffixed, even if they contain digits other than `0` and `1`, to prevent mistakes and confusion (unless the `suffix` directive is set to `on`).
 
 ```
-1010
-123'
-123 # Invalid, throws warning
+1010 # Valid
+123' # Valid
+42   # Invalid, throws warning
 ```
+
+## Variables
+Variables can be accessed by simply using their name.
 
 ## Slot accessors
 Only input (`in`) and memory (`mem`) [slots](#slots) can be used as expressions.
@@ -84,7 +96,7 @@ in
 ```
 
 ## Indexers
-Take a slice of bits from an expression. The start index is inclusive, while the end index is exclusive. The end index can be omitted, in which case the range will end at the end of the number.
+Take a slice of bits from an expression. The start index is inclusive, while the end index is exclusive. The end index can be omitted, in which case the range will end at the end of the number. Both end and end are expressions.
 
 ```
 in[0]
@@ -143,11 +155,12 @@ All operators operate on numbers.
 Contained inside [cases](#case-blocks) or other statements.
 
 ## Assignment
-Assign a [value](#expressions) to a [slot](#slots). Only output (`out`) and memory (`mem`) slots can be assigned to.
+Assign a [value](#expressions) to a [slot](#slots) or a variable. Only output (`out`) and memory (`mem`) slots can be assigned to.
 
 ```
 out = 1010
 mem[1] = 1
+myVar = 4'
 ```
 
 ## If statements
@@ -167,10 +180,25 @@ else
 end
 ```
 
+## For loops
+Execute a block of code a number of times with a counter variable. If the starting number isn't specified, 0 will be implied.
+
+```
+for i from <start> to <end>
+    ....
+end
+```
+
+```
+for i to <end>
+    ...
+end
+```
+
 ## `update` statement
 This statement's functionality will vary between machine implementations, and it will only be available if the machine supports it (by implementing the `IUpdatableMachine` interface).
 
-> In [Logic World](https://logicworld.net/) this statement will cause the component it's running on to be updated on the next tick.
+> In [Logic World](https://logicworld.net/) this statement will cause the component to be updated on the next tick.
 
 ```
 update
