@@ -100,8 +100,8 @@ Take a slice of bits from an expression. The start index is inclusive, while the
 
 ```
 in[0]
-mem[0,]
-123'[0,3]
+mem[0..]
+123'[0..3]
 ```
 
 ## List expression
