@@ -127,7 +127,7 @@ Right now there is no way to define custom functions. Built-in functions:
   * `trunc(101100, 3') == 101`
 
 ## Operators
-All operators operate on numbers.
+All operators operate on numbers. For operator precedence check [this file](https://github.com/pipe01/LogicScript/blob/master/LogicScript/Parsing/Structures/Operator.cs), operators on the top have a lower precedence than the ones at the bottom (e.g. multiplication has a higher precedence than addition).
 
 ### Binary operators *(binary as in two operands)*
 * Bitwise operators:
