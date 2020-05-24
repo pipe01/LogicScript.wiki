@@ -184,12 +184,21 @@ Execute a block of code a number of times with a counter variable. If the starti
 
 ```
 for i from <start> to <end>
-    ....
+    ...
 end
 ```
 
 ```
 for i to <end>
+    ...
+end
+```
+
+## While loops
+Will execute its body repeatedly as long as its condition is [truthy](#truthy-values).
+
+```
+while <expression>
     ...
 end
 ```
