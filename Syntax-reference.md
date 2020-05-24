@@ -21,6 +21,7 @@ A LS script is executed sequentially from top to bottom. The script is composed 
   * [Assignment](#assignment)
   * [If statements](#if-statements)
   * [For loops](#for-loops)
+  * [While loops](#while-loops)
   * [`update` statement](#update-statement)
 
 # Concepts
