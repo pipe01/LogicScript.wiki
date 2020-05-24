@@ -37,7 +37,6 @@ Directives can be declared at any point of the file, but outside case blocks. Th
 
 * `strict` (**on**/off): if `on`, an exception will be raised when you try to access an undeclared variable.
 * `suffix` (on/**off**): if `on`, decimal numbers won't require the `'` suffix.
-* `precompute` (**on**/off): if `on`, expressions with a constant value will be evaluated when parsing the script, e.g. `3 * 2 | 1` will be evaluated to `7` .
 
 # Comments
 Comments can be started with a `#` anywhere on a line.
