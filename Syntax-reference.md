@@ -4,12 +4,14 @@ A LS script is executed sequentially from top to bottom. The script is composed 
 * [Concepts](#concepts)
   * [Slots](#slots)
   * [Truthy values](#truthy-values)
+  * [Variables](#variables)
 * [Comments](#comments)
 * [Case blocks](#case-blocks)
   * [Conditional cases](#conditional-cases)
   * [Unconditional cases](#unconditional-cases)
 * [Expressions](#expressions)
   * [Number literals](#number-literals)
+  * [Variables](#variables-1)
   * [Slot accessors](#slot-accessors)
   * [Indexers](#indexers)
   * [List expression](#list-expression)
@@ -30,6 +32,9 @@ Slots represent a machine's input and output, and can be raw or indexed. The num
 
 ## Truthy values
 A value will be considered "true" if it is greater than `0`. If you instead want to check for a value equal to `1`, use the equality operator (`x == 1`)
+
+## Variables
+Variables are scoped to the case they are contained in, they will not be shared between cases and their value will be cleared every time a case is executed. They can only store numbers, and they cannot be assigned using an indexer (e.g. `var[1..5] = x` is not valid).
 
 ---
 
@@ -86,7 +91,7 @@ LogicScripts distinguishes between binary and decimal numbers through the use of
 ```
 
 ## Variables
-Variables can be accessed by simply using their name.
+Variables can be accessed by simply using their name. See also the [variables](#variables) concept.
 
 ## Slot accessors
 Only input (`in`) and memory (`mem`) [slots](#slots) can be used as expressions.
@@ -155,7 +160,7 @@ All operators operate on numbers. For operator precedence check [this file](http
 Contained inside [cases](#case-blocks) or other statements.
 
 ## Assignment
-Assign a [value](#expressions) to a [slot](#slots) or a variable. Only output (`out`) and memory (`mem`) slots can be assigned to.
+Assign a [value](#expressions) to a [slot](#slots) or a [variable](#variables). Only output (`out`) and memory (`mem`) slots can be assigned to.
 
 ```
 out = 1010
