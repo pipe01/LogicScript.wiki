@@ -42,7 +42,6 @@ when *
 
     out = ($mul)'2
 end
-
 ```
 
 Simple counter:
