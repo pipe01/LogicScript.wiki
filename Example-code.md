@@ -1,4 +1,4 @@
-Here are a few snippets of LogicScript code to give you a feeling of the language:
+Here are a few snippets of LogicScript code to give you a feel for the language:
 
 ```
 // This script doesn't do anything useful
