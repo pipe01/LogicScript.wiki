@@ -1,219 +1,195 @@
+A LS script is executed sequentially from top to bottom. The script is composed of port declarations, const declarations and code blocks.
 
-A LS script is executed sequentially from top to bottom. The script is composed only of top-level [cases](#case-blocks).
+# Top-level declarations
+## Ports
 
-* [Concepts](#concepts)
-  * [Slots](#slots)
-  * [Truthy values](#truthy-values)
-  * [Variables](#variables)
-* [Comments](#comments)
-* [Case blocks](#case-blocks)
-  * [Conditional cases](#conditional-cases)
-  * [Unconditional cases](#unconditional-cases)
-* [Expressions](#expressions)
-  * [Number literals](#number-literals)
-  * [Variables](#variables-1)
-  * [Slot accessors](#slot-accessors)
-  * [Indexers](#indexers)
-  * [List expression](#list-expression)
-  * [Function calls](#function-calls)
-  * [Operators](#operators)
-    * [Binary operators](#binary-operators-binary-as-in-two-operands)
-    * [Unary operators](#unary-operators)
-* [Statements](#statements)
-  * [Assignment](#assignment)
-  * [If statements](#if-statements)
-  * [For loops](#for-loops)
-  * [While loops](#while-loops)
-  * [`update` statement](#update-statement)
+Machines have 3 kinds of IO: inputs, outputs and registers. Inputs can only be read from, and outputs can only be written to. They have a size of 1 bit, however they can be grouped together and represented as a single number. Registers can be written to and read from, they can have a size from 1 to 64 bits and they persist their value.
 
-# Concepts
-## Slots
-Slots represent a machine's input and output, and can be raw or indexed. The number inside an indexer will always be treated as a decimal number.
+A LogicScript script must define the inputs, outputs and registers it wants to use, along with the bit size of each of them.
 
-## Truthy values
-A value will be considered "true" if it is greater than `0`. If you instead want to check for a value equal to `1`, use the equality operator (`x == 1`)
-
-## Variables
-Variables are scoped to the case they are contained in, they will not be shared between cases and their value will be cleared every time a case is executed. They can only store numbers, and they cannot be assigned using an indexer (e.g. `var[1..5] = x` is not valid).
-
----
-
-# Directives
-Directives can be declared at any point of the file, but outside case blocks. They have the format `@name value`, and the following directives are available (default value is **bold**):
-
-* `strict` (**on**/off): if `on`, an exception will be raised when you try to access an undeclared variable.
-* `suffix` (on/**off**): if `on`, decimal numbers won't require the `'` suffix.
-
-# Comments
-Comments can be started with a `#` anywhere on a line.
-
----
-
-# Case blocks
-
-## Conditional cases
-Only executed if the condition evaluates to a [truthy value](#truthy-values).
+They are declared simply by stating their kind, size and name, e.g.:
 
 ```
-when <expression>
-    ...
+input'3 data
+out'2 z
+reg'10 mem
+```
+
+The size specification (`'n`) can be skipped, in which case a size of `1` will be assumed for inputs and outputs, and a size of `64` will be assumed for registers.
+
+## Constants
+
+A constant value can be declared at the top level, and it can contain a number of any size. Its value must be constant, thus it can only refer to other constants in its declaration.
+
+```
+const myConst = 123
+```
+
+## Comments
+
+There are two types of comments: line comments that start with a `//` and span to the end of the line, and block comments that start with `/*` and span until a `*/` is found.
+
+## Blocks
+### `when`
+
+```logicscript
+when a == 3
+    // Runs if a equals 3
+end
+
+when *
+    // Always gets executed
 end
 ```
 
-## Unconditional cases
-Will be executed regardless of the machine's state.
+The `when` block will run its body if its condition value is [truthy](#truthy-values). Alternatively, if its condition is a single asterisk (`*`), it will always be run.
 
-```
-any
-    ...
+### `startup`
+
+```logicscript
+startup
+    // Runs only once at startup
 end
 ```
 
-```
-once
-    ...
-end
-```
+The `startup` block will only run its body the first time the machine is updated, up to implementation.
 
-* `any` cases will always be executed, regardless of the machine's state
-* `once` cases will only be executed once (up to machine implementation, usually on first update)
+### `assign`
 
----
-
-# Expressions
-## Number literals
-LogicScripts distinguishes between binary and decimal numbers through the use of a suffix apostrophe (`'`). All decimal numbers must be suffixed, even if they contain digits other than `0` and `1`, to prevent mistakes and confusion (unless the `suffix` directive is set to `on`).
-
-```
-1010 # Valid
-123' # Valid
-42   # Invalid, throws warning
+```logicscript
+assign z = a || b
 ```
 
-## Variables
-Variables can be accessed by simply using their name. See also the [variables](#variables) concept.
+The `assign` block is a shortcut for a `when *` block, its body must be an assignment and it will always be run.
 
-## Slot accessors
-Only input (`in`) and memory (`mem`) [slots](#slots) can be used as expressions.
+# Code blocks
 
-```
-in
-```
+The body of the blocks mentioned above consists of multiple statements, one per line (except the `assign` block, which only accepts a single statement). These statements can optionally end with a semicolon (`;`), which allows for multiple statements in a single line.
 
-## Indexers
-Take a slice of bits from an expression. The start index is inclusive, while the end index is exclusive. The end index can be omitted, in which case the range will end at the end of the number. Both end and end are expressions.
+## Expressions
 
-```
-in[0]
-mem[0..]
-123'[0..3]
-```
+### Port references
 
-## List expression
-Accepts multiple expressions in list form and combines them into a single number
+To read readable (input and register) ports' value, you can use the same name that was specified in the declaration.
 
-```
-(expr1, expr2, expr3, ...)
-```
+### Operators
 
-## Function calls
-Right now there is no way to define custom functions. Built-in functions:
-* Aggregation:
-  * Will combine a number's bits into a single bit
-  * AND `and`
-    * `and(1010) == 0`
-  * OR `or`
-    * `or(1010) == 1`
-  * Sum of bits `sum`
-    * `sum(110011) == 4`
-* Truncate `trunc`
-  * Will remove a number's bits on the left side
-  * `trunc(00011) == 11`
-  * `trunc(101100, 3') == 101`
+There are three kinds of operators: unary and binary operators that have one or two operands respectively, and a ternary operator.
 
-## Operators
-All operators operate on numbers. For operator precedence check [this file](https://github.com/pipe01/LogicScript/blob/master/LogicScript/Parsing/Structures/Operator.cs), operators on the top have a lower precedence than the ones at the bottom (e.g. multiplication has a higher precedence than addition).
+#### Binary operators
 
-### Binary operators *(binary as in two operands)*
-* Bitwise operators:
-  * AND `&`
-  * OR `|`
-* Arithmetic operators:
-  * Add `+`
-  * Subtract `-`
-  * Multiply `*`
-  * Divide `/`
-* Comparison operators:
-  * Equals `==`
-  * Greater `>`
-  * Greater or equal `>=`
-  * Lesser `<`
-  * Lesser or equal `<=`
+Binary operators have one operand on each side. These are the operators that are currently implemented, in order of precedence:
+
+* `|`, `&`: performs a bitwise OR or AND operation of both operands respectively.
+* `^`: performs a bitwise XOR operation of both operands.
+* `**`: raises the left number to the power of the right number.
+* `+`, `-`: performs an addition or subtraction of both operands respectively.
+* `*`, `/`: performs a multiplication or division of both operands respectively.
+* `<<`, `>>`: shifts the right operand N positions to the left or right respectively, where N is the value of the second operand.
+* `==`, `>`, `<`: compares both operands and returns a single bit.
 
 ### Unary operators
-* Negation `!`
-  * Will negate all bits of a number
 
----
+* `!` or `~`: returns a bitwise negation of all the bits of its operand.
+* `len(x)`: returns the bit length of the operand.
+* ~`rise(x)`: not implemented~
+* ~`fall(x)`: not implemented~
+* ~`change(x)`: not implemented~
 
-# Statements
-Contained inside [cases](#case-blocks) or other statements.
+### Ternary operator
 
-## Assignment
-Assign a [value](#expressions) to a [slot](#slots) or a [variable](#variables). Only output (`out`) and memory (`mem`) slots can be assigned to.
+The ternary operator has a condition operand that determines which of the other two operands will be returned. If it is [truthy](#truthy-values), the first operand will be returned, otherwise the second will be returned.
 
-```
-out = 1010
-mem[1] = 1
-myVar = 4'
+```lua
+x ? a : b
 ```
 
-## If statements
-Will execute a block of statements if a condition is evaluated to a [truthy value](#truthy-values).
+### Slicing
+
+The slice expression can be used to get a number consisting of a subset of another number's bits, starting from the left or the right. If the length is unspecified then 1 will be assumed.
+
+In order to specify the starting reference, a `<` or `>` character can be inserted after the opening bracket to indicate "left" or "right" respectively; if neither is used, the latter will be assumed. The syntax is as follows:
+
+```js
+[0]     // Get 1 bit starting from the 1st position from the right (the offset is inclusive)
+[0,3]   // Get 3 bits starting from the 1st position from the right
+[>4,3]  // Get 3 bits starting from the 5th position from the right
+[<2,2]  // Get 2 bits starting from the 3rd position from the left
+```
+
+### Truncation
+
+In order to fit a number into a slot of a smaller length, it can be truncated to a shorter bit length. If the new bit size is greater than the operand's current bit size, it will be padded with zeroes.
 
 ```
-if <expression>
-    ...
-end
+(123)'4    // Truncates the number into a 4 bit number
+(3)'10     // Fits the number into a 10 bit number, padding with zeroes
 ```
 
+There's also a shortcut truncation assignment, which will truncate the right side to fit into the left side.
+
 ```
-if <expression>
-    ...
+local $var'4
+
+$var '= 100 // Will truncate to 4 bits
+```
+
+## Statements
+
+### Locals declaration
+
+Code blocks can include local variable declarations of the form `local $name` or `local $name = initializer`. Additionally, their bit size can be specified using a bit size declaration after its name: `'n` where `n` is the number of bits. If the initializer is not present, the local will be set to `0` and its bit size must be explicitly declared.
+
+### Assignment
+
+Assignments set a writable (output or register) port or local to a given value. The value must be small enough to fit into the port or local, otherwise a parse-time error will be raised.
+
+```lua
+port = /*value*/
+$var = /*value*/
+```
+
+### If statement
+
+Conditionally runs a list of statements if the condition expression evaluates to a [truthy](#truthy-values) value. It can optionally be followed by one or more `else if` statements, and finally an `else` statement.
+
+```lua
+if /*condition*/
+    // ...
+else if /*condition*/
+    // ...
 else
-    ...
+    // ...
 end
 ```
 
-## For loops
-Execute a block of code a number of times with a counter variable. If the starting number isn't specified, 0 will be implied.
+### For statement
 
-```
-for i from <start> to <end>
-    ...
+Runs a list of statements a number of times, as defined by the "from" and "to" values. It assigns an increasing value to a local, which will be declared if it isn't already. The "from" value is inclusive, while the "to" value isn't. If the former is not specified, `0` will be assumed.
+
+```lua
+for $i from 0 to 5
+    // ...
 end
 ```
 
-```
-for i to <end>
-    ...
-end
+### Tasks
+
+Task statements are used to perform actions on the machine.
+
+#### Print task
+
+The print task allows you to print a single value, or a string that can interpolate other values.
+
+When passing a string it must be wrapped in double quotes (`"`), and it can contain interpolated locals in the `$name` form. Interpolated locals can be suffixed by `:b` or `:x`, which will format their value in binary or hexadecimal respectively.
+
+```lua
+@print $myvar
+@print "The value of myvar is: $myvar, or $myvar:b in binary"
 ```
 
-## While loops
-Will execute its body repeatedly as long as its condition is [truthy](#truthy-values).
+# Miscellaneous concepts
 
-```
-while <expression>
-    ...
-end
-```
+## Truthy values
 
-## `update` statement
-This statement's functionality will vary between machine implementations, and it will only be available if the machine supports it (by implementing the `IUpdatableMachine` interface).
-
-> In [Logic World](https://logicworld.net/) this statement will cause the component to be updated on the next tick.
-
-```
-update
-```
+A value is considered truthy if it is not equal to zero.
