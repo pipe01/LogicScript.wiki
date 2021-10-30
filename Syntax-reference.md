@@ -193,3 +193,14 @@ When passing a string it must be wrapped in double quotes (`"`), and it can cont
 ## Truthy values
 
 A value is considered truthy if it is not equal to zero.
+
+## Numbers
+
+Numbers can be defined in one of three formats:
+
+* Decimal format, which is just their decimal representation
+    * `0`, `23`, `100`
+* Binary format, which is one or more zeroes or ones followed by a `b`
+    * `0b`, `1101b`
+* Hexadecimal format, which is a `0x` followed by one or more hexadecimal characters
+    * `0x0`, `0xF`, `0xDeAdBeEf`
