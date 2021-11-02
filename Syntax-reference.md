@@ -1,9 +1,28 @@
-A LS script is executed sequentially from top to bottom. The script is composed of port declarations, const declarations and code blocks.
+A script is executed sequentially from top to bottom. The script is composed of port declarations, const declarations and code blocks.
+
+# Concepts
+
+## Values
+
+All values are unsigned numbers with a specified bit length, maximum 64 bits.
+
+They can be defined in one of three formats:
+
+* Decimal format, which is just their decimal representation
+    * `0`, `23`, `100`
+* Binary format, which is one or more zeroes or ones followed by a `b`
+    * `0b`, `1101b`
+* Hexadecimal format, which is a `0x` followed by one or more hexadecimal characters
+    * `0x0`, `0xF`, `0xDeAdBeEf`
+
+## Ports
+
+The machine can interact with its surroundings through the use of inputs and outputs, and it can additionally store an arbitrary amount of data using registers.
+
+Inputs can only be read from, and outputs can only be written to. They have a size of 1 bit, however they can be grouped together and be represented as a single number. Registers can be written to and read from, they can have a size from 1 to 64 bits and they persist their value.
 
 # Top-level declarations
 ## Ports
-
-Machines have 3 kinds of IO: inputs, outputs and registers. Inputs can only be read from, and outputs can only be written to. They have a size of 1 bit, however they can be grouped together and represented as a single number. Registers can be written to and read from, they can have a size from 1 to 64 bits and they persist their value.
 
 A LogicScript script must define the inputs, outputs and registers it wants to use, along with the bit size of each of them.
 
@@ -209,14 +228,3 @@ When passing a string it must be wrapped in double quotes (`"`), and it can cont
 ## Truthy values
 
 A value is considered truthy if it is not equal to zero.
-
-## Numbers
-
-Numbers can be defined in one of three formats:
-
-* Decimal format, which is just their decimal representation
-    * `0`, `23`, `100`
-* Binary format, which is one or more zeroes or ones followed by a `b`
-    * `0b`, `1101b`
-* Hexadecimal format, which is a `0x` followed by one or more hexadecimal characters
-    * `0x0`, `0xF`, `0xDeAdBeEf`
