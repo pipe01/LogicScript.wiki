@@ -57,7 +57,7 @@ The `startup` block will only run its body the first time the machine is updated
 ### `assign`
 
 ```logicscript
-assign z = a || b
+assign z = a | b
 ```
 
 The `assign` block is a shortcut for a `when *` block, its body must be an assignment and it will always be run.
@@ -85,13 +85,15 @@ Binary operators have one operand on each side. These are the operators that are
 * `**`: raises the left number to the power of the right number.
 * `+`, `-`: performs an addition or subtraction of both operands respectively.
 * `*`, `/`: performs a multiplication or division of both operands respectively.
++ `%`: returns the remainder of dividing both operands.
 * `<<`, `>>`: shifts the right operand N positions to the left or right respectively, where N is the value of the second operand.
 * `==`, `>`, `<`: compares both operands and returns a single bit.
 
 ### Unary operators
 
-* `!` or `~`: returns a bitwise negation of all the bits of its operand.
-* `len(x)`: returns the bit length of the operand.
+* `!x` or `~x`: returns a bitwise negation of all the bits of `x`.
+* `len(x)`: returns the bit length of `x`.
+* `allOnes(x)`: returns `1` if all the bits of `x` are set to ones, and `0` otherwise.
 * ~`rise(x)`: not implemented~
 * ~`fall(x)`: not implemented~
 * ~`change(x)`: not implemented~
@@ -172,6 +174,20 @@ for $i from 0 to 5
     // ...
 end
 ```
+
+### While statement
+
+Runs a list of statements until the condition expression is no longer [truthy](#truthy-values).
+
+```lua
+while 1
+    // ...
+end
+```
+
+### Break statement
+
+When used inside a `for` or `while` loop, it exits that loop. When used inside a `when` or `startup` block, it exits that block.
 
 ### Tasks
 
